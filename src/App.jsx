@@ -8,6 +8,13 @@ export default function FruitsSearch() {
   function handleSubmit (e) {
     e.preventDefault()
     } 
+    useEffect(() => {
+      if (query.trim() === '') {
+        setResults([]);
+        return;
+      }
+      
+    }, [query]);
 
   return (
     <div id='search-container'>
