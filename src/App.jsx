@@ -2,28 +2,17 @@
 import { useState } from 'react'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const { useState, useEffect } = React;
 
+export function FruitsSearch() {
   return (
-    <>
-      <h1>My React Counter</h1>
+    <div id='search-container'>
+<form action="">
+<label htmlFor="search-input">Search for fruits:</label>
 
-      <h2 style={{ color: count < 0 ? "red" : "white" }}>{count > 0 ? "Positive number" : count < 0 ? "Negative number" : "Zero"}</h2>
-      
-
-      <button onClick={() => setCount(count + 1)}>
-        Increase
-      </button>
-      <button onClick={() => setCount(count - 1)}>
-        Decrease
-      </button>
-      <button onClick={() => setCount(0)}>
-        Reset
-      </button>
-
-    </>
+</form>
+    </div>
   )
-}
+  
 
-export default App
+}
