@@ -13,7 +13,16 @@ export default function FruitsSearch() {
         setResults([]);
         return;
       }
-      
+      const timeoutId = setTimeout(async () => {
+        try {
+          const response = await fetch(`https://fruit-search.freecodecamp.rocks/api/fruits?q=${query}`); 
+          const data = await response.json();
+          setResults(data.map((results) => results.name));
+        } catch (error) {
+          console.error()
+        }
+      }, 700);
+      return () => clearTimeout(timeoutId);
     }, [query]);
 
   return (
