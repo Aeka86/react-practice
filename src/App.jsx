@@ -11,7 +11,7 @@ export default function FruitsSearch() {
 
   return (
     <div id='search-container'>
-<form action="">
+<form onSubmit={handleSubmit}>
 <label htmlFor="search-input">Search for fruits:</label>
 <input id='search-input' 
 type='search' 
@@ -20,6 +20,17 @@ onChange={(e) => setQuery(e.target.value)}
 />
 
 </form>
+
+<div id='results'>
+{results.length > 0
+    ? results.map((result) => (
+       <p className='result-item' key={result}>
+       {result}
+       </p>
+      ))
+    : <p>No results found</p>
+  }       
+</div>
     </div>
   )
   
