@@ -5,6 +5,10 @@ import './App.css'
 export default function FruitsSearch() {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
+  function handleSubmit (e) {
+    e.preventDefault()
+    } 
+
   return (
     <div id='search-container'>
 <form action="">
